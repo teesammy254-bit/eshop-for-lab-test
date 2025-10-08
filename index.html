@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THE PHARMA 1.0</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style id="app-style">
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+      font-family: 'Courier New', monospace;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    
+    .btn {
+      background-color: #2e2e2e;
+      color: #00ff00;
+      border: 1px solid #00ff00;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .btn:hover {
+      background-color: #00ff00;
+      color: #000;
+    }
+    
+    .btn:disabled {
+      background-color: #2e2e2e;
+      color: #666;
+      border-color: #666;
+      cursor: not-allowed;
+    }
+    
+    .card {
+      background-color: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 4px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid #333;
+      margin-bottom: 1rem;
+    }
+    
+    .header-title {
+      display: flex;
+      align-items: center;
+    }
+    
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    
+    .product-item {
+      background-color: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 4px;
+      padding: 1rem;
+    }
+    
+    .product-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #00ff00;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+    
+    table th, table td {
+      padding: 0.5rem;
+      text-align: left;
+      border-bottom: 1px solid #333;
+    }
+    
+    input, textarea, select {
+      background-color: #2e2e2e;
+      border: 1px solid #444;
+      color: #e0e0e0;
+      padding: 0.5rem;
+      border-radius: 4px;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    
+    .category-separator {
+      border-bottom: 1px solid #00ff00;
+      margin: 2rem 0;
+      padding-bottom: 0.5rem;
+      color: #00ff00;
+    }
+    
+    .review-item {
+      padding: 1rem;
+      border-bottom: 1px solid #333;
+    }
+    
+    .vendor-card {
+      background-color: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 4px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .vendor-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 1rem;
+      object-fit: cover;
+    }
+    
+    .region-tag {
+      background-color: #00ff00;
+      color: #000;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      margin-left: 0.5rem;
+    }
+    
+    .captcha-container {
+      background-color: #2e2e2e;
+      padding: 1rem;
+      border-radius: 4px;
+      font-size: 1.5rem;
+      letter-spacing: 0.5rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .star {
+      color: #00ff00;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+      <header class="header">
+        <div class="header-title">
+          <i class="fas fa-globe text-green-500 text-2xl mr-2"></i>
+          <h1 class="text-2xl font-bold text-green-500">THE PHARMA 1.0</h1>
+        </div>
+        <nav>
+          <ul class="flex space-x-4">
+            <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+            <li><a href="#" class="nav-link" data-page="products">Products</a></li>
+            <li><a href="#" class="nav-link" data-page="reviews">Reviews</a></li>
+            <li><a href="#" class="nav-link" data-page="vendors">Vendors</a></li>
+            <li><a href="#" class="nav-link" data-page="become-vendor">Become Vendor</a></li>
+            <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+            <li><a href="#" class="nav-link" data-page="login" id="auth-link">Login</a></li>
+          </ul>
+        </nav>
+      </header>
+      
+      <main>
+        <!-- Home Page -->
+        <div id="home-page" class="page">
+          <div class="card mb-6">
+            <h2 class="text-xl font-bold mb-4 text-green-500">Welcome to THE PHARMA 1.0</h2>
+            <p>Your secure, anonymous marketplace with in build Escrow.Access products from verified vendors with complete privacy.</p>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="card">
+              <h3 class="text-lg font-bold mb-3 text-green-500">
+                <i class="fas fa-shipping-fast mr-2"></i>Shipping
+              </h3>
+              <ul class="space-y-2">
+                <li><i class="fas fa-check-circle text-green-500 mr-2"></i>Anonymous and discreet packaging</li>
+                <li><i class="fas fa-check-circle text-green-500 mr-2"></i>Fast delivery (2-6 days max)</li>
+                <li><i class="fas fa-check-circle text-green-500 mr-2"></i>No identifiable markings</li>
+                <li><i class="fas fa-check-circle text-green-500 mr-2"></i>Worldwide shipping available</li>
+              </ul>
+            </div>
+            
+            <div class="card">
+              <h3 class="text-lg font-bold mb-3 text-green-500">
+                <i class="fas fa-user-shield mr-2"></i>Privacy Explained
+              </h3>
+              <ul class="space-y-2">
+                <li><i class="fas fa-check-circle text-green-500 mr-2"></i>Full anonymity guaranteed</li>
+                <li><i class="fas fa-check-circle text-green-500 mr-2"></i>No logs policy</li>
+                <li><i class="fas fa-check-circle text-green-500 mr-2"></i>End-to-end encryption</li>
+                <li><i class="fas fa-check-circle text-green-500 mr-2"></i>Secure escrow system</li>
+                <li><i class="fas fa-check-circle text-green-500 mr-2"></i>Zero personal data retention</li>
+              </ul>
+            </div>
+            
+            <div class="card">
+              <h3 class="text-lg font-bold mb-3 text-green-500">
+                <i class="fas fa-certificate mr-2"></i>Verified Vendors
+              </h3>
+              <div class="space-y-3">
+                <div class="flex items-center">
+                  <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" alt="Vendor" class="w-10 h-10 rounded-full mr-2">
+                  <div>
+                    <p class="font-bold">ShadowSupplier<span class="region-tag">Canada</span></p>
+                    <div class="flex">
+                      <i class="fas fa-star text-green-500"></i>
+                      <i class="fas fa-star text-green-500"></i>
+                      <i class="fas fa-star text-green-500"></i>
+                      <i class="fas fa-star text-green-500"></i>
+                      <i class="fas fa-star text-green-500"></i>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="flex items-center">
+                  <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" alt="Vendor" class="w-10 h-10 rounded-full mr-2">
+                  <div>
+                    <p class="font-bold">NexusPharm<span class="region-tag">USA</span></p>
+                    <div class="flex">
+                      <i class="fas fa-star text-green-500"></i>
+                      <i class="fas fa-star text-green-500"></i>
+                      <i class="fas fa-star text-green-500"></i>
+                      <i class="fas fa-star text-green-500"></i>
+                      <i class="fas fa-star-half-alt text-green-500"></i>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="flex items-center">
+                  <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" alt="Vendor" class="w-10 h-10 rounded-full mr-2">
+                  <div>
+                    <p class="font-bold">EuroMedic<span class="region-tag">Europe</span></p>
+                    <div class="flex">
+                      <i class="fas fa-star text-green-500"></i>
+                      <i class="fas fa-star text-green-500"></i>
+                      <i class="fas fa-star text-green-500"></i>
+                      <i class="fas fa-star text-green-500"></i>
+                      <i class="fas fa-star text-green-500"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-8 text-center">
+            <button class="btn px-8 py-3 text-lg nav-link" data-page="products">
+              <i class="fas fa-box-open mr-2"></i>View Products
+            </button>
+          </div>
+        </div>
+        
+        <!-- Products Page -->
+        <div id="products-page" class="page hidden">
+          <h2 class="text-2xl font-bold mb-6 text-green-500">Products</h2>
+          
+          <div class="products-container">
+            <h3 class="category-separator text-xl">Psilocybin Mushrooms</h3>
+            
+            <div class="product-grid">
+              <div class="product-item">
+                <h4 class="product-title">Psilocybin mushrooms</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>2 OZ</td>
+                    <td>$340</td>
+                  </tr>
+                  <tr>
+                    <td>4 OZ</td>
+                    <td>$550</td>
+                  </tr>
+                  <tr>
+                    <td>8 OZ</td>
+                    <td>$750</td>
+                  </tr>
+                  <tr>
+                    <td>P(LB)</td>
+                    <td>$1300</td>
+                  </tr>
+                  <tr>
+                    <td>2LB</td>
+                    <td>$2200</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Psilocybin mushrooms">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">Golden teacher</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>2 OZ</td>
+                    <td>$340</td>
+                  </tr>
+                  <tr>
+                    <td>4 OZ</td>
+                    <td>$550</td>
+                  </tr>
+                  <tr>
+                    <td>8 OZ</td>
+                    <td>$750</td>
+                  </tr>
+                  <tr>
+                    <td>P(LB)</td>
+                    <td>$1300</td>
+                  </tr>
+                  <tr>
+                    <td>2LB</td>
+                    <td>$2200</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Golden teacher">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">Cubensis</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>2 OZ</td>
+                    <td>$340</td>
+                  </tr>
+                  <tr>
+                    <td>4 OZ</td>
+                    <td>$550</td>
+                  </tr>
+                  <tr>
+                    <td>8 OZ</td>
+                    <td>$750</td>
+                  </tr>
+                  <tr>
+                    <td>P(LB)</td>
+                    <td>$1300</td>
+                  </tr>
+                  <tr>
+                    <td>2LB</td>
+                    <td>$2200</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Cubensis">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">Azurescens</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>2 OZ</td>
+                    <td>$340</td>
+                  </tr>
+                  <tr>
+                    <td>4 OZ</td>
+                    <td>$550</td>
+                  </tr>
+                  <tr>
+                    <td>8 OZ</td>
+                    <td>$750</td>
+                  </tr>
+                  <tr>
+                    <td>P(LB)</td>
+                    <td>$1300</td>
+                  </tr>
+                  <tr>
+                    <td>2LB</td>
+                    <td>$2200</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Azurescens">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">Wavy caps</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>4 OZ</td>
+                    <td>$550</td>
+                  </tr>
+                  <tr>
+                    <td>8 OZ</td>
+                    <td>$750</td>
+                  </tr>
+                  <tr>
+                    <td>P(LB)</td>
+                    <td>$1300</td>
+                  </tr>
+                  <tr>
+                    <td>2LB</td>
+                    <td>$2200</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Wavy caps">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">Amanita</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>2 OZ</td>
+                    <td>$340</td>
+                  </tr>
+                  <tr>
+                    <td>4 OZ</td>
+                    <td>$550</td>
+                  </tr>
+                  <tr>
+                    <td>8 OZ</td>
+                    <td>$750</td>
+                  </tr>
+                  <tr>
+                    <td>P(LB)</td>
+                    <td>$1300</td>
+                  </tr>
+                  <tr>
+                    <td>2LB</td>
+                    <td>$2200</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Amanita">Order</button>
+              </div>
+            </div>
+            
+            <h3 class="category-separator text-xl">Mushroom Chocolate & Microdose</h3>
+            
+            <div class="product-grid">
+              <div class="product-item">
+                <h4 class="product-title">Mushroom Chocolate</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>40 pieces</td>
+                    <td>$380</td>
+                  </tr>
+                  <tr>
+                    <td>100 pieces</td>
+                    <td>$700</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Mushroom Chocolate">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">Microdose Capsules</h4>
+                <p class="mb-2 text-sm">(a bottle contains 30)</p>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>3 bottles</td>
+                    <td>$280</td>
+                  </tr>
+                  <tr>
+                    <td>5 bottles</td>
+                    <td>$450</td>
+                  </tr>
+                  <tr>
+                    <td>10 bottles</td>
+                    <td>$800</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Microdose Capsules">Order</button>
+              </div>
+            </div>
+            
+            <h3 class="category-separator text-xl">LSD Products</h3>
+            
+            <div class="product-grid">
+              <div class="product-item">
+                <h4 class="product-title">LSD TABS (250ug)</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>1 sheet</td>
+                    <td>$400</td>
+                  </tr>
+                  <tr>
+                    <td>2 sheets</td>
+                    <td>$700</td>
+                  </tr>
+                  <tr>
+                    <td>3 sheets</td>
+                    <td>$1000</td>
+                  </tr>
+                  <tr>
+                    <td>4 sheets</td>
+                    <td>$1300</td>
+                  </tr>
+                  <tr>
+                    <td>8 sheets</td>
+                    <td>$2500</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="LSD TABS (250ug)">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">GEL LSD TABS (300ug)</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>1 sheet</td>
+                    <td>$430</td>
+                  </tr>
+                  <tr>
+                    <td>2 sheets</td>
+                    <td>$720</td>
+                  </tr>
+                  <tr>
+                    <td>3 sheets</td>
+                    <td>$1100</td>
+                  </tr>
+                  <tr>
+                    <td>4 sheets</td>
+                    <td>$1350</td>
+                  </tr>
+                  <tr>
+                    <td>8 sheets</td>
+                    <td>$2600</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="GEL LSD TABS (300ug)">Order</button>
+              </div>
+            </div>
+            
+            <h3 class="category-separator text-xl">DMT Products</h3>
+            
+            <div class="product-grid">
+              <div class="product-item">
+                <h4 class="product-title">5-MeO-DMT</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>10 grams</td>
+                    <td>$550</td>
+                  </tr>
+                  <tr>
+                    <td>20 grams</td>
+                    <td>$1050</td>
+                  </tr>
+                  <tr>
+                    <td>40 grams</td>
+                    <td>$1850</td>
+                  </tr>
+                  <tr>
+                    <td>100 grams</td>
+                    <td>$4100</td>
+                  </tr>
+                  <tr>
+                    <td>200 grams</td>
+                    <td>$7750</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="5-MeO-DMT">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">N-N DMT</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>2 grams</td>
+                    <td>$140</td>
+                  </tr>
+                  <tr>
+                    <td>4 grams</td>
+                    <td>$240</td>
+                  </tr>
+                  <tr>
+                    <td>10 grams</td>
+                    <td>$500</td>
+                  </tr>
+                  <tr>
+                    <td>20 grams</td>
+                    <td>$1000</td>
+                  </tr>
+                  <tr>
+                    <td>40 grams</td>
+                    <td>$1800</td>
+                  </tr>
+                  <tr>
+                    <td>100 grams</td>
+                    <td>$4000</td>
+                  </tr>
+                  <tr>
+                    <td>200 grams</td>
+                    <td>$7500</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="N-N DMT">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">DMT Vapes</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>5 Cartridges</td>
+                    <td>$325</td>
+                  </tr>
+                  <tr>
+                    <td>10 Cartridges</td>
+                    <td>$600</td>
+                  </tr>
+                  <tr>
+                    <td>15 Cartridges</td>
+                    <td>$800</td>
+                  </tr>
+                  <tr>
+                    <td>30 Cartridges</td>
+                    <td>$1500</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="DMT Vapes">Order</button>
+              </div>
+            </div>
+            
+            <h3 class="category-separator text-xl">Ketamine Products</h3>
+            
+            <div class="product-grid">
+              <div class="product-item">
+                <h4 class="product-title">KETAMINE POWDER</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>5 grams</td>
+                    <td>$340</td>
+                  </tr>
+                  <tr>
+                    <td>10 grams</td>
+                    <td>$550</td>
+                  </tr>
+                  <tr>
+                    <td>20 grams</td>
+                    <td>$1000</td>
+                  </tr>
+                  <tr>
+                    <td>50 grams</td>
+                    <td>$1850</td>
+                  </tr>
+                  <tr>
+                    <td>100 grams</td>
+                    <td>$3600</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="KETAMINE POWDER">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">KETAMINE LIQUID</h4>
+                <p class="mb-2 text-sm">(500 mg/10 ml vials which is 50 mg/ml)</p>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>15 vials 500mg</td>
+                    <td>$680</td>
+                  </tr>
+                  <tr>
+                    <td>20 vials 200mg</td>
+                    <td>$700</td>
+                  </tr>
+                  <tr>
+                    <td>40 vials 500mg</td>
+                    <td>$1600</td>
+                  </tr>
+                  <tr>
+                    <td>80 vials 500mg</td>
+                    <td>$3000</td>
+                  </tr>
+                  <tr>
+                    <td>160 vials 500mg</td>
+                    <td>$5500</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="KETAMINE LIQUID">Order</button>
+              </div>
+            </div>
+            
+            <h3 class="category-separator text-xl">MDMA Products</h3>
+            
+            <div class="product-grid">
+              <div class="product-item">
+                <h4 class="product-title">MDMA (Ecstasy/Molly)</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>50 Molly pills</td>
+                    <td>$330</td>
+                  </tr>
+                  <tr>
+                    <td>100 Molly pills</td>
+                    <td>$600</td>
+                  </tr>
+                  <tr>
+                    <td>200 Molly pills</td>
+                    <td>$1150</td>
+                  </tr>
+                  <tr>
+                    <td>400 Molly pills</td>
+                    <td>$2300</td>
+                  </tr>
+                  <tr>
+                    <td>600 Molly pills</td>
+                    <td>$3450</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="MDMA (Ecstasy/Molly)">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">MDMA CRYSTAL</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>5 grams</td>
+                    <td>$330</td>
+                  </tr>
+                  <tr>
+                    <td>10 grams</td>
+                    <td>$600</td>
+                  </tr>
+                  <tr>
+                    <td>20 grams</td>
+                    <td>$1100</td>
+                  </tr>
+                  <tr>
+                    <td>40 grams</td>
+                    <td>$2000</td>
+                  </tr>
+                  <tr>
+                    <td>100 grams</td>
+                    <td>$4500</td>
+                  </tr>
+                  <tr>
+                    <td>200 grams</td>
+                    <td>$7700</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="MDMA CRYSTAL">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">MDMA POWDER</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>5 grams</td>
+                    <td>$300</td>
+                  </tr>
+                  <tr>
+                    <td>10 grams</td>
+                    <td>$600</td>
+                  </tr>
+                  <tr>
+                    <td>20 grams</td>
+                    <td>$1000</td>
+                  </tr>
+                  <tr>
+                    <td>40 grams</td>
+                    <td>$2000</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="MDMA POWDER">Order</button>
+              </div>
+            </div>
+            
+            <h3 class="category-separator text-xl">2-CB Products</h3>
+            
+            <div class="product-grid">
+              <div class="product-item">
+                <h4 class="product-title">2-CB POWDER</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>10 grams</td>
+                    <td>$250</td>
+                  </tr>
+                  <tr>
+                    <td>20 grams</td>
+                    <td>$480</td>
+                  </tr>
+                  <tr>
+                    <td>40 grams</td>
+                    <td>$850</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="2-CB POWDER">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">2-CB pills</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>25mg/50pills</td>
+                    <td>$360</td>
+                  </tr>
+                  <tr>
+                    <td>25mg/100pills</td>
+                    <td>$720</td>
+                  </tr>
+                  <tr>
+                    <td>25mg/200pills</td>
+                    <td>$1400</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="2-CB pills">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">Mescaline powder 200mg</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>10g</td>
+                    <td>$500</td>
+                  </tr>
+                  <tr>
+                    <td>15g</td>
+                    <td>$750</td>
+                  </tr>
+                  <tr>
+                    <td>20g</td>
+                    <td>$1000</td>
+                  </tr>
+                  <tr>
+                    <td>25g</td>
+                    <td>$1250</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Mescaline powder 200mg">Order</button>
+              </div>
+            </div>
+            
+            <h3 class="category-separator text-xl">Marijuana Products</h3>
+            
+            <div class="product-item">
+              <h4 class="product-title">Marijuana (CALI FLAVORS)</h4>
+              <p class="mb-2">Available Strains:</p>
+              <ul class="grid grid-cols-2 mb-4">
+                <li>- Blue Zkittlez</li>
+                <li>- Apple Haze</li>
+                <li>- Skunk</li>
+                <li>- Power Kush</li>
+                <li>- Blue Dynamite</li>
+                <li>- Granddaddy</li>
+                <li>- OG Kush</li>
+                <li>- Super Skunk</li>
+                <li>- AK 47</li>
+                <li>- Sweet tooth</li>
+                <li>- OG Kush</li>
+                <li>- Blueberry</li>
+              </ul>
+              <table>
+                <tr>
+                  <th>Quantity</th>
+                  <th>Price</th>
+                </tr>
+                <tr>
+                  <td>QP</td>
+                  <td>$460</td>
+                </tr>
+                <tr>
+                  <td>HP</td>
+                  <td>$750</td>
+                </tr>
+                <tr>
+                  <td>1P</td>
+                  <td>$1400</td>
+                </tr>
+                <tr>
+                  <td>2P</td>
+                  <td>$2700</td>
+                </tr>
+                <tr>
+                  <td>3P</td>
+                  <td>$4000</td>
+                </tr>
+                <tr>
+                  <td>4P</td>
+                  <td>$5300</td>
+                </tr>
+                <tr>
+                  <td>5P</td>
+                  <td>$5500</td>
+                </tr>
+              </table>
+              <button class="btn order-btn" data-product="Marijuana (CALI FLAVORS)">Order</button>
+            </div>
+            
+            <h3 class="category-separator text-xl">Prescription Medications (Methadone/Tramadol/Subutex/Clonazepam/Lorazepam/   Prices & Quantity not listed enquire in your order form.</h3>
+            
+            <div class="product-grid">
+              <div class="product-item">
+                <h4 class="product-title">Valium (Diazepam 10mg)</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>250 tabs</td>
+                    <td>$375 ($1.5 per tab)</td>
+                  </tr>
+                  <tr>
+                    <td>200 tabs</td>
+                    <td>$400 ($2 per tab)</td>
+                  </tr>
+                  <tr>
+                    <td>150 tabs</td>
+                    <td>$375 ($2.5 per tab)</td>
+                  </tr>
+                  <tr>
+                    <td>100 tabs</td>
+                    <td>$300 ($3 per tab)</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Valium (Diazepam 10mg)">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">Xanax (Alprazolam 2mg)</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>250 tabs</td>
+                    <td>$450 ($1.8 per tab)</td>
+                  </tr>
+                  <tr>
+                    <td>200 tabs</td>
+                    <td>$440 ($2.2 per tab)</td>
+                  </tr>
+                  <tr>
+                    <td>150 tabs</td>
+                    <td>$390 ($2.6 per tab)</td>
+                  </tr>
+                  <tr>
+                    <td>100 tabs</td>
+                    <td>$320 ($3.2 per tab)</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Xanax (Alprazolam 2mg)">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">Oxycodone 80mg
+                </h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>130 tabs</td>
+                    <td>$975 ($7.5 per tab)</td>
+                  </tr>
+                  <tr>
+                    <td>100 tabs</td>
+                    <td>$900 ($9 per tab)</td>
+                  </tr>
+                  <tr>
+                    <td>70 tabs</td>
+                    <td>$735 ($10.5 per tab)</td>
+                  </tr>
+                  <tr>
+                    <td>40 tabs</td>
+                    <td>$500 ($12.5 per tab)</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Oxycodone 80mg">Order</button>
+              </div>
+          
+            <div class="product-item">
+                <h4 class="product-title">Toseina</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>100ml</td>
+                    <td>$310</td>
+                  </tr>
+                  <tr>
+                    <td>150ml</td>
+                    <td>$465</td>
+                  </tr>
+                  <tr>
+                    <td>240ml</td>
+                    <td>$750</td>
+                  </tr>
+                  <tr>
+                    <td>500ml</td>
+                    <td>$1550</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="Tosein">Order</button>
+              </div>
+            </div>
+            
+            
+            <h3 class="category-separator text-xl">DMT Compounds</h3>
+            
+            <div class="product-grid">
+              <div class="product-item">
+                <h4 class="product-title">DMT</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>3g</td>
+                    <td>$400</td>
+                  </tr>
+                  <tr>
+                    <td>5g</td>
+                    <td>$550</td>
+                  </tr>
+                  <tr>
+                    <td>8g</td>
+                    <td>$850</td>
+                  </tr>
+                  <tr>
+                    <td>11g</td>
+                    <td>$1100</td>
+                  </tr>
+                  <tr>
+                    <td>15g</td>
+                    <td>$1400</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="DMT">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">5‑MeO‑DMT</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>1.5g</td>
+                    <td>$450</td>
+                  </tr>
+                  <tr>
+                    <td>2.5g</td>
+                    <td>$650</td>
+                  </tr>
+                  <tr>
+                    <td>3g</td>
+                    <td>$800</td>
+                  </tr>
+                  <tr>
+                    <td>6g</td>
+                    <td>$1300</td>
+                  </tr>
+                  <tr>
+                    <td>9g</td>
+                    <td>$2400</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="5‑MeO‑DMT">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">4‑AcO‑DMT</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>2g</td>
+                    <td>$380</td>
+                  </tr>
+                  <tr>
+                    <td>4g</td>
+                    <td>$700</td>
+                  </tr>
+                  <tr>
+                    <td>6g</td>
+                    <td>$1100</td>
+                  </tr>
+                  <tr>
+                    <td>8g</td>
+                    <td>$1300</td>
+                  </tr>
+                  <tr>
+                    <td>10g</td>
+                    <td>$1500</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="4‑AcO‑DMT">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">AMT / 5-MeO-DiPT (Foxy Methoxy)</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>2.5g</td>
+                    <td>$360</td>
+                  </tr>
+                  <tr>
+                    <td>5g</td>
+                    <td>$690</td>
+                  </tr>
+                  <tr>
+                    <td>7.5g</td>
+                    <td>$950</td>
+                  </tr>
+                  <tr>
+                    <td>10g</td>
+                    <td>$1270</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="AMT / 5-MeO-DiPT (Foxy Methoxy)">Order</button>
+              </div>
+              
+              <div class="product-item">
+                <h4 class="product-title">5‑MeO‑DIPT</h4>
+                <table>
+                  <tr>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                  <tr>
+                    <td>1.5g</td>
+                    <td>$380</td>
+                  </tr>
+                  <tr>
+                    <td>2.5g</td>
+                    <td>$750</td>
+                  </tr>
+                  <tr>
+                    <td>5g</td>
+                    <td>$1400</td>
+                  </tr>
+                  <tr>
+                    <td>7.5g</td>
+                    <td>$2000</td>
+                  </tr>
+                  <tr>
+                    <td>10g</td>
+                    <td>$2600</td>
+                  </tr>
+                </table>
+                <button class="btn order-btn" data-product="5‑MeO‑DIPT">Order</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Order Page -->
+        <div id="order-page" class="page hidden">
+          <h2 class="text-2xl font-bold mb-6 text-green-500">Place Your Order</h2>
+          
+          <div class="card">
+            <h3 class="text-xl font-bold mb-4">Order Details</h3>
+            
+            <div class="mb-4">
+              <label for="product-description" class="block mb-2">Product Description</label>
+              <textarea id="product-description" rows="3" readonly class="w-full"></textarea>
+            </div>
+            
+            <div class="mb-4">
+              <label for="buyer-username" class="block mb-2">Buyer Username</label>
+              <input type="text" id="buyer-username" required>
+            </div>
+            
+            <div class="mb-4">
+              <label for="email-address" class="block mb-2">Email Address</label>
+              <input type="email" id="email-address" required>
+            </div>
+            
+            <div class="mb-4">
+              <label for="shipping-address" class="block mb-2">Shipping Address</label>
+              <textarea id="shipping-address" rows="3" required></textarea>
+            </div>
+            
+            <div class="mb-4">
+              <label for="shipping-city" class="block mb-2">City</label>
+              <input type="text" id="shipping-city" required>
+            </div>
+            
+            <div class="mb-4">
+              <label for="shipping-country" class="block mb-2">Country</label>
+              <input type="text" id="shipping-country" required>
+            </div>
+            
+            <button id="proceed-to-escrow" class="btn" disabled>Proceed to Escrow</button>
+          </div>
+        </div>
+        
+        <!-- Escrow Page -->
+        <div id="escrow-page" class="page hidden">
+          <h2 class="text-2xl font-bold mb-6 text-green-500">Escrow System</h2>
+          
+          <div class="card mb-6">
+            <h3 class="text-xl font-bold mb-4">Escrow Terms & Policies</h3>
+            <div class="mb-4">
+              <h4 class="font-bold text-green-500">How It Works</h4>
+              <p>Our escrow system ensures secure transactions between buyers and vendors. Funds are held in a secure escrow account until the transaction is successfully completed.</p>
+            </div>
+            
+            <div class="mb-4">
+              <h4 class="font-bold text-green-500">Escrow Policies</h4>
+              <ul class="list-disc pl-6 space-y-2">
+                <li>Every user must maintain a minimum escrow balance of $450 to protect both parties.</li>
+                <li>Funds will only be released once delivery is confirmed.</li>
+                <li>In case of disputes, our escrow manager will review and make final decisions.</li>
+                <li>Refunds are processed within 24-48 hours after dispute resolution.</li>
+              </ul>
+            </div>
+            
+            <div class="mb-4">
+              <h4 class="font-bold text-green-500">Refund Policy</h4>
+              <p>If products are not received within the specified timeframe (2-6 days), or if received products do not match the description, you may open a dispute for a full refund.</p>
+            </div>
+          </div>
+          
+          <div class="card mb-6">
+            <h3 class="text-xl font-bold mb-4">Your Escrow Account</h3>
+            <div class="mb-4">
+              <p>Current Escrow Balance: <span id="escrow-balance" class="font-bold text-green-500">$0</span></p>
+              <p class="text-sm text-red-500" id="escrow-warning">You need a minimum balance of $450 to place orders</p>
+            </div>
+          </div>
+          
+          <div class="card">
+            <h3 class="text-xl font-bold mb-4">Make Payment</h3>
+            <div class="mb-4">
+              <p>Send Bitcoin to the following address:</p>
+              <input type="text" value="bc1q5x905y0208s7yt470kknz97kqfws0q4ay38mk4" readonly class="font-mono">
+            </div>
+            
+          <div class="mb-4">
+              <label for="btc-transaction-id" class="block mb-2">Enter Bitcoin / Monera Transaction ID</label>
+              <input type="text" id="btc-transaction-id" placeholder= "" required>
+            </div>
+        </div>
+            
+            <button id="submit-payment" class="btn" disabled>Submit Payment</button>
+          </div>
+        </div>
+        
+        <!-- Reviews Page -->
+        <div id="reviews-page" class="page hidden">
+          <h2 class="text-2xl font-bold mb-6 text-green-500">Customer Reviews</h2>
+          <div class="card">
+            <div id="reviews-container" class="max-h-[600px] overflow-y-auto">
+              <!-- Reviews will be dynamically loaded here -->
+              <div class="text-center p-4">
+                <i class="fas fa-spinner fa-spin text-2xl"></i>
+                <p>Loading reviews...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Vendors Page -->
+        <div id="vendors-page" class="page hidden">
+          <h2 class="text-2xl font-bold mb-6 text-green-500">Verified Vendors</h2>
+          
+          <div class="mb-6">
+            <h3 class="text-xl font-bold mb-4 text-green-500">Canada</h3>
+            <div id="canada-vendors" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Vendors will be dynamically loaded here -->
+            </div>
+          </div>
+          
+          <div class="mb-6">
+            <h3 class="text-xl font-bold mb-4 text-green-500">USA</h3>
+            <div id="usa-vendors" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Vendors will be dynamically loaded here -->
+            </div>
+          </div>
+          
+          <div class="mb-6">
+            <h3 class="text-xl font-bold mb-4 text-green-500">Europe</h3>
+            <div id="europe-vendors" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Vendors will be dynamically loaded here -->
+            </div>
+          </div>
+          
+          <div class="mb-6">
+            <h3 class="text-xl font-bold mb-4 text-green-500">Australia</h3>
+            <div id="australia-vendors" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Vendors will be dynamically loaded here -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- Become Vendor Page -->
+        <div id="become-vendor-page" class="page hidden">
+          <h2 class="text-2xl font-bold mb-6 text-green-500">Become a Vendor</h2>
+          
+          <div class="card mb-6">
+            <h3 class="text-xl font-bold mb-4">Benefits of Becoming a Vendor</h3>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>Access to our extensive customer base of over 50,000 active buyers</li>
+              <li>Secure escrow system for all transactions</li>
+              <li>Anonymous payment processing</li>
+              <li>Dedicated support team for vendors</li>
+              <li>Regular payouts to your preferred cryptocurrency wallet</li>
+            </ul>
+          </div>
+          
+          <div class="card mb-6">
+            <h3 class="text-xl font-bold mb-4">Terms & Conditions</h3>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>All vendors must maintain a high quality standard for products</li>
+              <li>Shipping must be completed within the promised timeframe (2-6 days)</li>
+              <li>Vendors are responsible for proper stealth packaging</li>
+              <li>The platform takes a 5% commission on all sales</li>
+              <li>Vendors with consistent negative reviews will be removed from the platform</li>
+              <li>A non-refundable vendor application fee of $1100 is required to ensure commitment and prevent scammers</li>
+            </ul>
+          </div>
+          
+          <div class="card">
+            <h3 class="text-xl font-bold mb-4">Apply to Become a Vendor</h3>
+            <p class="mb-4">Current Escrow Balance: <span id="vendor-escrow-balance" class="font-bold text-green-500">$0</span></p>
+            
+            <div class="mb-4">
+              <label for="vendor-btc-transaction-id" class="block mb-2">Enter Bitcoin Transaction ID for $1100 Vendor Fee</label>
+              <input type="text" id="vendor-btc-transaction-id" placeholder="" required>
+            </div>
+            
+            <button id="submit-vendor-application" class="btn" disabled>Submit Vendor Application</button>
+          </div>
+        </div>
+        
+        <!-- Contact Page -->
+        <div id="contact-page" class="page hidden">
+          <h2 class="text-2xl font-bold mb-6 text-green-500">Contact Us</h2>
+          
+          <div class="card">
+            <h3 class="text-xl font-bold mb-4">Get in Touch</h3>
+            <p class="mb-4">For any inquiries, please contact us at: <span class="font-bold">thepharma@morke.ru</span></p>
+            
+            <h4 class="font-bold text-green-500 mb-2">Response Times</h4>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><span class="font-bold">Urgent matters (orders, payments, disputes):</span> 1-6 hours</li>
+              <li><span class="font-bold">General inquiries:</span> 12-24 hours</li>
+              <li><span class="font-bold">Vendor applications:</span> 24-48 hours</li>
+            </ul>
+            
+            <p class="mt-4">Please note: We do not respond to any communications outside our secure channel. For your own safety, never share personal information.</p>
+          </div>
+        </div>
+        
+        <!-- Signup Page -->
+<div id="signup-page" class="page hidden">
+  <h2 class="text-2xl font-bold mb-6 text-green-500">Create Account</h2>
+  
+  <div class="card">
+    <!-- ✅ added action + method -->
+    <form id="signup-form" action="signup_handler.php" method="POST">
+      <div class="mb-4">
+        <label for="signup-username" class="block mb-2">Username</label>
+        <!-- ✅ added name -->
+        <input type="text" id="signup-username" name="username" required>
+      </div>
+      
+      <div class="mb-4">
+        <label for="signup-password" class="block mb-2">Password</label>
+        <!-- ✅ added name -->
+        <input type="password" id="signup-password" name="password" required>
+      </div>
+      
+      <div class="mb-4">
+        <label for="signup-password-confirm" class="block mb-2">Confirm Password</label>
+        <input type="password" id="signup-password-confirm" required>
+      </div>
+      
+      <div class="mb-4">
+        <label for="captcha-input" class="block mb-2">Enter CAPTCHA Code</label>
+        <div class="captcha-container" id="captcha-display">XY12Z9</div>
+        <button type="button" id="refresh-captcha" class="text-green-500 text-sm mb-2">
+          <i class="fas fa-sync-alt mr-1"></i>Refresh CAPTCHA
+        </button>
+        <input type="text" id="captcha-input" required>
+      </div>
+      
+      <button type="submit" class="btn w-full">Create Account</button>
+      
+      <p class="mt-4 text-center">Already have an account? 
+        <a href="#" class="text-green-500 nav-link" data-page="login">Login</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- Login Page -->
+<div id="login-page" class="page hidden">
+  <h2 class="text-2xl font-bold mb-6 text-green-500">Login</h2>
+  
+  <div class="card">
+    <!-- ✅ added action + method -->
+    <form id="login-form" action="login_handler.php" method="POST">
+      <div class="mb-4">
+        <label for="login-username" class="block mb-2">Username</label>
+        <!-- ✅ added name -->
+        <input type="text" id="login-username" name="username" required>
+      </div>
+      
+      <div class="mb-4">
+        <label for="login-password" class="block mb-2">Password</label>
+        <!-- ✅ added name -->
+        <input type="password" id="login-password" name="password" required>
+      </div>
+      
+      <button type="submit" class="btn w-full">Login</button>
+      
+      <p class="mt-4 text-center">Don't have an account? 
+        <a href="#" class="text-green-500 nav-link" data-page="signup">Signup</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+        
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page hidden">
+          <h2 class="text-2xl font-bold mb-6 text-green-500">Dashboard</h2>
+          
+          <div class="card mb-6">
+            <h3 class="text-xl font-bold mb-4">Welcome, <span id="dashboard-username">User</span>!</h3>
+            <p>Your secure connection has been established. Welcome to THE PHARMA 1.0.</p>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="card">
+              <h3 class="text-lg font-bold mb-3 text-green-500">
+                <i class="fas fa-wallet mr-2"></i>Escrow Balance
+              </h3>
+              <p class="text-2xl font-bold mb-2">$<span id="dashboard-balance">0</span></p>
+              <p id="dashboard-escrow-warning" class="text-sm text-red-500">You need a minimum balance of $450 to place orders</p>
+              
+              <div class="mt-4">
+                <h4 class="font-bold mb-2">Add Funds</h4>
+                <p class="mb-2">Bitcoin Address:</p>
+                <input type="text" value="bc1q5x905y0208s7yt470kknz97kqfws0q4ay38mk4" readonly class="font-mono mb-2">
+              </div>
+
+              <div class="mt-4">
+                  <h4 class="font-bold mb-2">Add Funds</h4>
+                  <p class="mb-2">Monera Address:</p>
+                  <input type="text" value="87oQweF8uXjYA9wRch4dXaAfSAuT8unB9FBuBFH9BTktDTB8gN17B2Zb5N35x1Fad12TRnq7yJjuJBtQVPWuagXyGTjCBBb" readonly class="font-mono mb-2">
+                </div>
+                <div class="mb-4">
+                  <label for="dashboard-btc-transaction-id" class="block mb-2">Enter Transaction ID</label>
+                  <input type="text" id="dashboard-btc-transaction-id" required>
+                </div>
+                
+                <button id="dashboard-add-funds" class="btn">Add Funds</button>
+              </div>
+            </div>
+            
+            <div class="card">
+              <h3 class="text-lg font-bold mb-3 text-green-500">
+                <i class="fas fa-shopping-cart mr-2"></i>Your Cart
+              </h3>
+              <div id="cart-items" class="mb-4">
+                <p class="text-sm italic">Your cart is empty.</p>
+            </div>
+              
+              <button id="logout-button" class="btn bg-red-800 border-red-500 text-red-500">
+                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script id="app-script">
+    // App State
+    const state = {
+      currentPage: 'home',
+      user: null,
+      selectedProduct: null,
+      cart: [],
+      escrowBalance: 0,
+      isLoggedIn: false
+    };
+    
+    // Navigation
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize the app
+      initApp();
+      
+      // Navigation event listeners
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          navigateTo(this.getAttribute('data-page'));
+        });
+      });
+      
+      // Order buttons
+      document.querySelectorAll('.order-btn').forEach(button => {
+        button.addEventListener('click', function() {
+          if (!state.isLoggedIn) {
+            alert('You must be logged in to place an order.');
+            navigateTo('login');
+            return;
+          }
+          
+          if (state.escrowBalance < 450) {
+            alert('You need a minimum escrow balance of $450 to place orders.');
+            navigateTo('dashboard');
+            return;
+          }
+          
+          const productName = this.getAttribute('data-product');
+          const productElement = this.closest('.product-item');
+          const priceElements = productElement.querySelectorAll('table tr:not(:first-child)');
+          
+          let productDetails = `Product: ${productName}\n`;
+          productDetails += 'Available Options:\n';
+          
+          priceElements.forEach(row => {
+            const cells = row.querySelectorAll('td');
+            if (cells.length >= 2) {
+              productDetails += `- ${cells[0].textContent}: ${cells[1].textContent}\n`;
+            }
+          });
+          
+          state.selectedProduct = {
+            name: productName,
+            details: productDetails
+          };
+          
+          document.getElementById('product-description').value = productDetails;
+          navigateTo('order');
+        });
+      });
+      
+      // Order page form
+      const orderForm = document.getElementById('proceed-to-escrow');
+      orderForm.addEventListener('click', function() {
+        const username = document.getElementById('buyer-username').value;
+        const email = document.getElementById('email-address').value;
+        const address = document.getElementById('shipping-address').value;
+        const city = document.getElementById('shipping-city').value;
+        const country = document.getElementById('shipping-country').value;
+        
+        if (!username || !email || !address || !city || !country) {
+          alert('Please fill in all fields');
+          return;
+        }
+        
+        state.cart.push({
+          product: state.selectedProduct,
+          shipping: {
+            name: username,
+            email: email,
+            address: address,
+            city: city,
+            country: country
+          }
+        });
+        
+        updateCart();
+        saveState();
+        navigateTo('escrow');
+      });
+      
+      // Monitor input fields on order page
+      const orderInputs = [
+        'buyer-username', 
+        'email-address', 
+        'shipping-address',
+        'shipping-city',
+        'shipping-country'
+      ];
+      
+      orderInputs.forEach(id => {
+        document.getElementById(id).addEventListener('input', validateOrderForm);
+      });
+      
+     // Escrow payment
+document.getElementById('btc-transaction-id').addEventListener('input', function() {
+  document.getElementById('submit-payment').disabled = !this.value;
+});
+
+document.getElementById('submit-payment').addEventListener('click', async function() {
+  const txid = document.getElementById('btc-transaction-id').value.trim();
+  if (!txid) {
+    alert('Please enter a valid transaction ID');
+    return;
+  }
+
+  // Simulate a BTC payment amount — replace this with real parsing later
+  const amount = 450.00;
+
+  try {
+    const response = await fetch('update_balance.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ txid, amount })
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      alert('Payment recorded successfully!');
+      document.getElementById('btc-transaction-id').value = '';
+      navigateTo('dashboard');
+    } else {
+      alert('Error: ' + result.error);
+    }
+  } catch (err) {
+    alert('Connection error: ' + err.message);
+  }
+});
+
+      
+      // Vendor application
+      document.getElementById('vendor-btc-transaction-id').addEventListener('input', function() {
+        document.getElementById('submit-vendor-application').disabled = !(this.value && state.escrowBalance >= 1100);
+      });
+      
+      document.getElementById('submit-vendor-application').addEventListener('click', function() {
+        const txid = document.getElementById('vendor-btc-transaction-id').value;
+        if (!txid) {
+          alert('Please enter a valid transaction ID');
+          return;
+        }
+        
+        if (state.escrowBalance < 1100) {
+          alert('You need at least $1100 in your escrow account to apply as a vendor.');
+          return;
+        }
+        
+        // Process vendor application
+        state.escrowBalance -= 1100;
+        updateEscrowBalanceDisplay();
+        saveState();
+        
+        alert('Your vendor application has been submitted! We will review it and get back to you within 24-48 hours.');
+        document.getElementById('vendor-btc-transaction-id').value = '';
+        navigateTo('dashboard');
+      });
+      
+ // Signup form
+document.getElementById('signup-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const username = document.getElementById('signup-username').value.trim();
+  const password = document.getElementById('signup-password').value.trim();
+  const confirmPassword = document.getElementById('signup-password-confirm').value.trim();
+  const captcha = document.getElementById('captcha-input').value.trim();
+  const displayedCaptcha = document.getElementById('captcha-display').textContent.trim();
+
+  if (!username || !password) {
+    alert('Please fill in all fields');
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    alert('Passwords do not match');
+    return;
+  }
+
+  if (captcha !== displayedCaptcha) {
+    alert('CAPTCHA code is incorrect');
+    generateCaptcha();
+    document.getElementById('captcha-input').value = '';
+    return;
+  }
+
+  try {
+    const response = await fetch('signup_handler.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+    });
+
+    const text = await response.text();
+    alert(text);
+
+    if (text.includes("successful")) {
+      navigateTo('login');
+    }
+  } catch (error) {
+    console.error('Signup error:', error);
+    alert('Signup failed. Try again later.');
+  }
+});
+
+
+// Login form
+document.getElementById('login-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const username = document.getElementById('login-username').value.trim();
+  const password = document.getElementById('login-password').value.trim();
+
+  if (!username || !password) {
+    alert('Please enter username and password');
+    return;
+  }
+
+  try {
+    const response = await fetch('login_handler.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+    });
+
+    const text = await response.text();
+
+    if (text.includes("Login successful")) {
+      state.user = { username };
+      state.isLoggedIn = true;
+      state.escrowBalance = 0;
+
+      updateAuthDisplay();
+      saveState();
+      navigateTo('dashboard');
+    } else {
+      alert(text);
+    }
+  } catch (error) {
+    console.error('Login error:', error);
+    alert('Login failed. Try again later.');
+  }
+});
+
+
+// Refresh CAPTCHA
+document.getElementById('refresh-captcha').addEventListener('click', generateCaptcha);
+
+      // Dashboard add funds
+      document.getElementById('dashboard-add-funds').addEventListener('click', function() {
+        const txid = document.getElementById('dashboard-btc-transaction-id').value;
+        if (!txid) {
+          alert('Please enter a valid transaction ID');
+          return;
+        }
+        
+        // Simulate adding funds
+        const amount = Math.floor(Math.random() * 500) + 500;
+        state.escrowBalance += amount;
+        updateEscrowBalanceDisplay();
+        saveState();
+        
+        alert(`$${amount} has been added to your escrow account.`);
+        document.getElementById('dashboard-btc-transaction-id').value = '';
+      });
+      
+      // Logout
+      document.getElementById('logout-button').addEventListener('click', function() {
+        state.user = null;
+        state.isLoggedIn = false;
+        updateAuthDisplay();
+        saveState();
+        navigateTo('home');
+      });
+    });
+    
+    function initApp() {
+      // Load state from localStorage if available
+      loadState();
+      
+      // Set up initial page
+      navigateTo('home');
+      
+      // Generate initial CAPTCHA
+      generateCaptcha();
+      
+      // Load reviews
+      generateReviews();
+      
+      // Load vendors
+      generateVendors();
+      
+      // Update UI based on current state
+      updateAuthDisplay();
+      updateEscrowBalanceDisplay();
+      
+      if (state.isLoggedIn) {
+        updateCart();
+      }
+    }
+    
+    function navigateTo(pageName) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.add('hidden');
+      });
+      
+      // Show the requested page
+      const pageElement = document.getElementById(`${pageName}-page`);
+      if (pageElement) {
+        pageElement.classList.remove('hidden');
+        state.currentPage = pageName;
+      }
+      
+      // Special handling for certain pages
+      if (pageName === 'dashboard' && state.isLoggedIn) {
+        document.getElementById('dashboard-username').textContent = state.user.username;
+        document.getElementById('dashboard-balance').textContent = state.escrowBalance;
+        if (state.escrowBalance < 450) {
+          document.getElementById('dashboard-escrow-warning').classList.remove('hidden');
+        } else {
+          document.getElementById('dashboard-escrow-warning').classList.add('hidden');
+        }
+      }
+      
+      if (pageName === 'escrow' || pageName === 'become-vendor') {
+        updateEscrowBalanceDisplay();
+      }
+    }
+    
+    function validateOrderForm() {
+      const username = document.getElementById('buyer-username').value;
+      const email = document.getElementById('email-address').value;
+      const address = document.getElementById('shipping-address').value;
+      const city = document.getElementById('shipping-city').value;
+      const country = document.getElementById('shipping-country').value;
+      
+      const isValid = username && email && address && city && country;
+      document.getElementById('proceed-to-escrow').disabled = !isValid;
+    }
+    
+    function generateCaptcha() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      let captcha = '';
+      
+      for (let i = 0; i < 6; i++) {
+        captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      
+      document.getElementById('captcha-display').textContent = captcha;
+    }
+    
+    function updateAuthDisplay() {
+      const authLink = document.getElementById('auth-link');
+      
+      if (state.isLoggedIn) {
+        authLink.textContent = 'Dashboard';
+        authLink.setAttribute('data-page', 'dashboard');
+      } else {
+        authLink.textContent = 'Login';
+        authLink.setAttribute('data-page', 'login');
+      }
+    }
+    
+    function updateEscrowBalanceDisplay() {
+      const escrowBalanceElements = [
+        document.getElementById('escrow-balance'),
+        document.getElementById('vendor-escrow-balance'),
+        document.getElementById('dashboard-balance')
+      ];
+      
+      escrowBalanceElements.forEach(el => {
+        if (el) el.textContent = state.escrowBalance;
+      });
+      
+      // Update warnings and button states based on balance
+      if (state.escrowBalance < 450) {
+        document.querySelectorAll('.order-btn').forEach(btn => {
+          btn.disabled = true;
+        });
+        
+        const warningElements = [
+          document.getElementById('escrow-warning'),
+          document.getElementById('dashboard-escrow-warning')
+        ];
+        
+        warningElements.forEach(el => {
+          if (el) el.classList.remove('hidden');
+        });
+      } else {
+        document.querySelectorAll('.order-btn').forEach(btn => {
+          btn.disabled = false;
+        });
+        
+        const warningElements = [
+          document.getElementById('escrow-warning'),
+          document.getElementById('dashboard-escrow-warning')
+        ];
+        
+        warningElements.forEach(el => {
+          if (el) el.classList.add('hidden');
+        });
+      }
+      
+      // Update vendor application button
+      const vendorBtn = document.getElementById('submit-vendor-application');
+      if (vendorBtn) {
+        vendorBtn.disabled = !(document.getElementById('vendor-btc-transaction-id').value && state.escrowBalance >= 1100);
+      }
+    }
+    
+    function updateCart() {
+      const cartContainer = document.getElementById('cart-items');
+      if (!cartContainer) return;
+      
+      if (state.cart && state.cart.length > 0) {
+        let cartHtml = '<ul class="space-y-2">';
+        
+        state.cart.forEach((item, index) => {
+          cartHtml += `
+            <li class="border-b border-gray-700 pb-2">
+              <p class="font-bold">${item.product.name}</p>
+              <p class="text-sm">Ship to: ${item.shipping.name}, ${item.shipping.city}, ${item.shipping.country}</p>
+              <p class="text-xs text-green-500">Processing</p>
+            </li>
+          `;
+        });
+        
+        cartHtml += '</ul>';
+        cartContainer.innerHTML = cartHtml;
+      } else {
+        cartContainer.innerHTML = '<p class="text-sm italic">Your cart is empty.</p>';
+      }
+    }
+    
+    function generateReviews() {
+      const reviewsContainer = document.getElementById('reviews-container');
+      if (!reviewsContainer) return;
+      
+      // Check if we already have generated reviews
+      const savedReviews = localStorage.getItem('pharma_reviews');
+      if (savedReviews) {
+        reviewsContainer.innerHTML = savedReviews;
+        return;
+      }
+      
+      // Otherwise, generate new reviews
+      const usernames = [
+        "ShadowWalker", "CryptoKnight", "DarkPioneer", "PhantomUser", "NebulaNomad",
+        "CipherMaster", "QuantumQuester", "VoidVoyager", "EnigmaExplorer", "ByteRunner",
+        "DigitalDrifter", "NetNinja", "CodePhantom", "BitSeeker", "HexHunter",
+        "GhostProtocol", "EtherealEntity", "SecretSurfer", "AnonymousAlpha", "MysteryMiner",
+        "SilentSpectre", "DarkDataDiver", "PhantomPhreaker", "EncryptedExile", "StealthSurfer",
+        "ClandestineComet", "ObscureOracle", "NocturnalNavigator", "CovertCoder", "ShadowScout",
+        "VirtualVandal", "DigitalDweller", "ParallelPhantom", "CipherSeeker", "ElusiveEntity",
+        "QuantumQuill", "AnonArchitect", "NeuralNomad", "DarkwaveDistiller", "BitwiseSpectre",
+        "GhostGateway", "CryptidCoder", "MysteryMatrix", "PhantomProtocol", "SecretSwarm",
+        "ZeroTraceZealot", "VoidVessel", "ShadowSyndicate", "NetworkNemesis", "DigitalDissident"
+      ];
+      
+      const reviewComments = [
+        "Incredible product quality, shipped exactly as described.",
+        "Fast shipping, professional packaging. Absolutely discreet.",
+        "My third order and never disappointed. Top quality.",
+        "A trustworthy vendor, always delivers premium products.",
+        "Shipping was faster than expected, great communication.",
+        "Product potency exceeded expectations. Will order again.",
+        "Perfect stealth packaging, no issues with delivery.",
+        "Five stars for quality, pricing, and shipping speed.",
+        "Vendor communication was excellent throughout the process.",
+        "Best product I've found on any marketplace, period.",
+        "Discreet packaging, quick delivery. No complaints.",
+        "Quality is consistent, this vendor knows their stuff.",
+        "Extremely satisfied with both product and service.",
+        "Shipping was exactly as promised, 4 days to delivery.",
+        "The escrow system made me feel secure about the transaction.",
+        "Product was even better than described. Very impressed.",
+        "Vendor went above and beyond to ensure delivery.",
+        "Stealth packaging is top-notch, completely undetectable.",
+        "Premium quality at a fair price. Highly recommend.",
+        "Fast, secure, and reliable. Everything as promised.",
+        "Three orders so far, all arrived perfectly.",
+        "Vendor responds quickly to all questions. Great service.",
+        "Consistent quality across multiple orders.",
+        "Product potency is exactly as advertised.",
+        "The most professional vendor I've dealt with.",
+        "Smooth transaction from start to finish.",
+        "Will definitely be a repeat customer. Outstanding.",
+        "Precise dosing, excellent quality control.",
+        "Security and anonymity perfectly maintained.",
+        "Quick processing time, no unnecessary delays."
+      ];
+      
+      let reviewsHTML = '';
+      
+      // Generate 150 unique reviews
+      const usedUsernames = new Set();
+      
+      for (let i = 0; i < 150; i++) {
+        // Get a unique username
+        let username;
+        do {
+          username = usernames[Math.floor(Math.random() * usernames.length)] + Math.floor(Math.random() * 100);
+        } while (usedUsernames.has(username));
+        usedUsernames.add(username);
+        
+        const comment = reviewComments[Math.floor(Math.random() * reviewComments.length)];
+        const rating = Math.floor(Math.random() * 2) + 4; // 4 or 5 stars
+        
+        let starsHTML = '';
+        for (let j = 0; j < rating; j++) {
+          starsHTML += '<i class="fas fa-star star"></i>';
+        }
+        
+        reviewsHTML += `
+          <div class="review-item">
+            <div class="flex justify-between items-center mb-2">
+              <strong>${username}</strong>
+              <div class="flex">${starsHTML}</div>
+            </div>
+            <p>${comment}</p>
+          </div>
+        `;
+      }
+      
+      reviewsContainer.innerHTML = reviewsHTML;
+      localStorage.setItem('pharma_reviews', reviewsHTML);
+    }
+    
+    function generateVendors() {
+      // Check if vendors already exist
+      if (localStorage.getItem('pharma_vendors')) {
+        displayVendors();
+        return;
+      }
+      
+      const vendorNames = {
+        canada: [
+          "CanadianCompass", "MapleMethod", "NorthernLights", "ArcticAlchemy",
+          "PolarPharma", "BorealisBotanicals", "CanuckChemist", "FrostFreight"
+        ],
+        usa: [
+          "LibertyLabs", "EagleEssence", "AmericanAlchemist", "StateSyndicate",
+          "UnionUnderground", "PatriotPharm", "CoastConnect", "DesertDispatch",
+          "MetroMedicinals", "RuralRemedies", "CapitalChemist", "SiliconSupplier",
+          "MountainMedicinals", "ValleyVendor", "CoastalCarrier", "AtlanticApothecary",
+          "PacificProvider", "SouthernSource", "NorthwestNarcotic", "MidwestMedicine"
+        ],
+        europe: [
+          "EuroExpress", "ContinentalCarrier", "AlpineApothecary", "MediterraneanMeds",
+          "NordicNarcotic", "BalticBotanicals", "IberianImports", "CelticCarrier",
+          "SaxonSupplier", "VikingVendor", "RomanRemedies", "GothicGoods"
+        ],
+        australia: [
+          "OzApothecary", "AussieMedicinals", "DownUnderDispatch", "KangarooCarrier",
+          "OutbackOrganics", "CoralChemist"
+        ]
+      };
+      
+      const vendors = {
+        canada: [],
+        usa: [],
+        europe: [],
+        australia: []
+      };
+      
+      // Generate random vendors for each region
+      function generateVendorsForRegion(region, count) {
+        const result = [];
+        const usedNames = new Set();
+        const namesPool = vendorNames[region];
+        
+        for (let i = 0; i < count; i++) {
+          let name;
+          do {
+            name = namesPool[Math.floor(Math.random() * namesPool.length)];
+          } while (usedNames.has(name));
+          
+          usedNames.add(name);
+          
+          const rating = (4 + Math.random()).toFixed(1);
+          
+          result.push({
+            name,
+            avatar: `https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png`,
+            rating,
+            region
+          });
+        }
+        
+        return result;
+      }
+      
+      vendors.canada = generateVendorsForRegion('canada', 4);
+      vendors.usa = generateVendorsForRegion('usa', 15);
+      vendors.europe = generateVendorsForRegion('europe', 8);
+      vendors.australia = generateVendorsForRegion('australia', 2);
+      
+      localStorage.setItem('pharma_vendors', JSON.stringify(vendors));
+      displayVendors();
+    }
+    
+    function displayVendors() {
+      const vendors = JSON.parse(localStorage.getItem('pharma_vendors'));
+      
+      function displayVendorRegion(region) {
+        const container = document.getElementById(`${region}-vendors`);
+        if (!container) return;
+        
+        let html = '';
+        
+        vendors[region].forEach(vendor => {
+          html += `
+            <div class="vendor-card">
+              <img src="${vendor.avatar}" alt="${vendor.name}" class="vendor-avatar">
+              <div>
+                <p class="font-bold">${vendor.name}<span class="region-tag">${vendor.region}</span></p>
+                <div class="flex">
+                  <i class="fas fa-star text-green-500"></i>
+                  <span class="ml-1">${vendor.rating}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        
+        container.innerHTML = html;
+      }
+      
+      displayVendorRegion('canada');
+      displayVendorRegion('usa');
+      displayVendorRegion('europe');
+      displayVendorRegion('australia');
+    }
+    
+    function saveState() {
+      if (state.isLoggedIn && state.user) {
+        localStorage.setItem(`pharma_user_${state.user.username}`, JSON.stringify({
+          escrowBalance: state.escrowBalance,
+          cart: state.cart
+        }));
+        
+        localStorage.setItem('pharma_current_user', JSON.stringify({
+          username: state.user.username,
+          isLoggedIn: true
+        }));
+      } else {
+        localStorage.removeItem('pharma_current_user');
+      }
+    }
+    
+    function loadState() {
+      const currentUser = JSON.parse(localStorage.getItem('pharma_current_user'));
+      
+      if (currentUser && currentUser.isLoggedIn) {
+        state.user = { username: currentUser.username };
+        state.isLoggedIn = true;
+        
+        const userData = JSON.parse(localStorage.getItem(`pharma_user_${currentUser.username}`) || '{}');
+        state.escrowBalance = userData.escrowBalance || 0;
+        state.cart = userData.cart || [];
+      }
+    }
+  </script>
+</body>
+</html>
